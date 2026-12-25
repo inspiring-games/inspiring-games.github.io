@@ -1,0 +1,17 @@
+{
+ "en": {"nav":"Scripture index","title":"Bible Gems – Scripture Index","book":"Book","chapter":"Chapter","verse":"Verse",
+  "openBible":"Open {ref} in the Bible","openAll":"Open all references in one page","openPart":"Open references, part {i} of {n}",
+  "count":"Entries: {n}","none":"No publications index entries for this verse.",
+  "note":"The publications index uses English publication symbols, so these searches open the English library.",
+  "source":"Source: Watch Tower Publications Index 1986–2026 and 1930–1985, merged.","error":"The data could not be loaded. Please reload the page."},
+ "ro": {"nav":"Index scriptural","title":"Bible Gems – Index scriptural","book":"Cartea","chapter":"Capitolul","verse":"Versetul",
+  "openBible":"Deschide {ref} în Biblie","openAll":"Deschide toate referințele pe o singură pagină","openPart":"Deschide referințele, partea {i} din {n}",
+  "count":"Intrări: {n}","none":"Nu există intrări în indexul publicațiilor pentru acest verset.",
+  "note":"Indexul publicațiilor folosește simboluri englezești, de aceea căutările se deschid în biblioteca în limba engleză.",
+  "source":"Sursa: Indexul publicațiilor Watch Tower 1986–2026 și 1930–1985, combinate.","error":"Datele nu au putut fi încărcate. Reîncarcă pagina."},
+ "sv": {"nav":"Bibelställeregister","title":"Bible Gems – Bibelställeregister","book":"Bok","chapter":"Kapitel","verse":"Vers",
+  "openBible":"Öppna {ref} i Bibeln","openAll":"Öppna alla hänvisningar på en sida","openPart":"Öppna hänvisningarna, del {i} av {n}",
+  "count":"Poster: {n}","none":"Inga poster i publikationsregistret för det här verset.",
+  "note":"Publikationsregistret använder engelska publikationssymboler, så sökningarna öppnas i det engelska biblioteket.",
+  "source":"Källa: Watch Tower Publications Index 1986–2026 och 1930–1985, sammanslagna.","error":"Informationen kunde inte laddas. Ladda om sidan."}
+}
