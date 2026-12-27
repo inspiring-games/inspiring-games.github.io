@@ -75,6 +75,10 @@ def verse_keys(label, counts=None):
         c2, v2 = (int(m.group(3)) if m.group(3) else c), int(m.group(4))
         if c2 == c and v2 >= v and v2 - v < 400: return ["%d:%d" % (c, x) for x in range(v, v2 + 1)], None
         return ["%d:%d" % (c, v)], "range across chapters stored at its first verse: " + label
+    m = re.match(r"^verses?\s+(\d+)[a-z]?(?:\s*-\s*(\d+)[a-z]?)?$", label, re.I)   # one-chapter books: "verse 1", "verse 5-7"
+    if m:
+        v, v2 = int(m.group(1)), int(m.group(2) or m.group(1))
+        if v2 >= v and v2 - v < 400: return ["1:%d" % x for x in range(v, v2 + 1)], None
     m = re.match(r"^(\d+):(\D.*)$", label)          # e.g. "3:superscription"
     if m: return ["%d:0" % int(m.group(1))], "stored as verse 0: " + label
     return [], "unknown verse label: " + label
@@ -283,6 +287,9 @@ def cmd_selftest(a):
     assert [x for x in m if x[0] == "g21.3"] == [["g21.3", [["10", "1.0.11"], ["11", "2.0.0"]]]] and m[-1] == ["ad", [["390", None]]]
     assert merge_groups([["w1", [["5", None]]]], [["w1", [["5", "1.0.1"]]]]) == [["w1", [["5", "1.0.1"]]]]
     assert verse_keys("3:5-7")[0] == ["3:5", "3:6", "3:7"] and verse_keys("3:superscription")[0] == ["3:0"]
+    assert verse_keys("verse 1")[0] == ["1:1"] and verse_keys("Verse 5-7")[0] == ["1:5", "1:6", "1:7"]
+    one = parse_book_html(_page([_verse(1200270057, 0, "verse 1", [("w15 2/15 12;", 0), ("it-2 666;", 2)]), _verse(1200270057, 1, "verse 2", [("ct 5", 0)])]), 1, 57)
+    assert one["1:1"] == [["w15 2/15", [["12", "1.0.0"]]], ["it-2", [["666", "1.0.2"]]]] and "1:2" in one, one
     print("selftest ok: %d + %d verses in the samples, %d locators in 1:1 of volume 1" % (len(new), len(old), sum(len(x[1]) for x in new["1:1"])))
     return verses
 def cmd_sample(a):
